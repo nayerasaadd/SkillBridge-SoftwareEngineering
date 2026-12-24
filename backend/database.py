@@ -5,14 +5,17 @@ compatibility. The MVP schema adds users, resumes, skills, jobs, roadmaps,
 tasks and progress records.
 """
 import json
+import os
 import sqlite3
 import time
 from pathlib import Path
 from contextlib import contextmanager
 from typing import Any
 
-DB_PATH = Path(__file__).resolve().parent / "skillbridge.db"
-JOB_DETAIL_FIELDS = ("status", "location", "work_mode", "experience_needed", "education_level", "link")
+if os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/skillbridge.db")
+else:
+    DB_PATH = Path(__file__).resolve().parent / "skillbridge.db"JOB_DETAIL_FIELDS = ("status", "location", "work_mode", "experience_needed", "education_level", "link")
 
 
 @contextmanager
