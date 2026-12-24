@@ -1,2 +1,18 @@
+[project]
+name = "skillbridge"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "email-validator",
+    "python-multipart",
+    "pypdf",
+    "pymupdf",
+    "python-docx",
+    "httpx"
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
