@@ -1,1 +1,9 @@
--r backend/requirements.txt
+fastapi
+uvicorn[standard]
+pydantic
+email-validator
+python-multipart
+pypdf
+pymupdf
+python-docx
+httpx
